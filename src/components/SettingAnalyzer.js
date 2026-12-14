@@ -144,10 +144,22 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
           <div className="result-section" style={{ borderTop: '1px solid var(--border-light)' }}>
             <div className="result-header">
               <div className="result-title">判定結果</div>
-              <div className="result-stats">
-                BB {results.bigCount ? `1/${(results.totalG / results.bigCount).toFixed(1)}` : '—'}
-                {' / '}RB {results.regCount ? `1/${(results.totalG / results.regCount).toFixed(1)}` : '—'}
-              </div>
+              <div className="result-stats">{results.totalG.toLocaleString()}G</div>
+            </div>
+
+            {/* 実戦値：BB・RB・合成 */}
+            <div className="rate-cards">
+              {[
+                ['BB', results.bigCount, `${results.bigCount}回`],
+                ['RB', results.regCount, `${results.regCount}回`],
+                ['合成', results.bigCount + results.regCount, `${results.bigCount + results.regCount}回`],
+              ].map(([label, cnt, sub]) => (
+                <div key={label} className="rate-card">
+                  <div className="rate-label">{label}</div>
+                  <div className="rate-value">{cnt ? <><span className="rate-one">1/</span>{(results.totalG / cnt).toFixed(1)}</> : '—'}</div>
+                  <div className="rate-sub">{sub}</div>
+                </div>
+              ))}
             </div>
 
             <div className="bar-list">

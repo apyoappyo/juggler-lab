@@ -373,3 +373,11 @@ a:visited { color: var(--link-visited); }
 .hall-save:hover { background: var(--red-light); }
 .hall-save.confirm { background: var(--red); color: var(--white); }
 .hall-save.done { border-color: #2e9e4f; color: #2e9e4f; background: #eaf7ee; }
+
+/* 判定結果：実戦値（BB・RB・合成） */
+.rate-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.rate-card { border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: 3px; background: #fafafa; padding: 10px 4px 8px; text-align: center; }
+.rate-label { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+.rate-value { font-size: clamp(1.3rem, 5.5vw, 1.9rem); font-weight: 900; color: var(--text); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rate-one { font-size: 0.6em; font-weight: 700; color: var(--text-secondary); margin-right: 1px; }
+.rate-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
