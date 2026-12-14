@@ -143,7 +143,8 @@ a:visited { color: var(--link-visited); }
 .form-label { font-size: 0.78rem; font-weight: 700; color: var(--text); margin-bottom: 6px; display: block; }
 .form-label::before { content: '■'; color: var(--red); margin-right: 5px; font-size: 0.7rem; }
 
-.input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.input-row .input-total { grid-column: span 2; }
 .input-group label { font-size: 0.72rem; color: var(--text-secondary); display: block; margin-bottom: 3px; }
 .input-group input {
   width: 100%; padding: 7px 8px; border: 1px solid var(--border);
@@ -243,8 +244,6 @@ a:visited { color: var(--link-visited); }
   .layout { padding: 8px 10px; }
   .main-title { font-size: 0.95rem; padding: 8px 12px; }
   .tool-grid { grid-template-columns: 1fr; }
-  .input-row { grid-template-columns: 1fr 1fr; }
-  .input-row .input-group:first-child { grid-column: span 2; }
   .machine-select { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -381,3 +380,18 @@ a:visited { color: var(--link-visited); }
 .rate-value { font-size: clamp(1.3rem, 5.5vw, 1.9rem); font-weight: 900; color: var(--text); line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rate-one { font-size: 0.6em; font-weight: 700; color: var(--text-secondary); margin-right: 1px; }
 .rate-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+/* 判定結果：円グラフ */
+.pie-wrap { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 4px; }
+.pie-figure { width: min(240px, 70vw); flex-shrink: 0; }
+.pie-figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pie-figure path { transition: opacity 0.15s; cursor: default; }
+.pie-center-label { font-size: 13px; font-weight: 700; fill: var(--text-secondary); }
+.pie-center-value { font-size: 26px; font-weight: 900; fill: var(--text); }
+.pie-legend { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; min-width: 220px; }
+.pie-legend-item { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 3px; font-size: 0.85rem; }
+.pie-legend-item.top { background: var(--red-light); font-weight: 700; }
+.pie-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.pie-legend-name { color: var(--text); flex: 1; }
+.pie-legend-pct { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pie-legend-item.top .pie-legend-pct { font-size: 1rem; }

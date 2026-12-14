@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { loadMachines } from '@/lib/loadMachines';
 import HallDistribution, { DEFAULT_WEIGHTS, STEPS, S_COLORS, presetName } from './HallDistribution';
 import Collapsible from './Collapsible';
+import SettingPie from './SettingPie';
 import { useCustomPresets } from '@/lib/customPresets';
 
 function logFactorial(n) {
@@ -107,16 +108,16 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
         <div className="form-label">データ入力</div>
         <div className="input-row">
           <div className="input-group">
-            <label>総ゲーム数</label>
-            <input {...numProps} placeholder="3000" value={totalG} onChange={e => setTotalG(e.target.value)} />
-          </div>
-          <div className="input-group">
             <label>BB回数</label>
             <input {...numProps} placeholder="10" value={bigCount} onChange={e => setBigCount(e.target.value)} />
           </div>
           <div className="input-group">
             <label>RB回数</label>
             <input {...numProps} placeholder="8" value={regCount} onChange={e => setRegCount(e.target.value)} />
+          </div>
+          <div className="input-group input-total">
+            <label>総ゲーム数</label>
+            <input {...numProps} placeholder="3000" value={totalG} onChange={e => setTotalG(e.target.value)} />
           </div>
         </div>
       </div>
@@ -162,25 +163,7 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
               ))}
             </div>
 
-            <div className="bar-list">
-              {posteriors.map((p, i) => {
-                const pct = p * 100;
-                const barWidth = Math.max(Math.round(p / maxProb * 100), 1);
-                return (
-                  <div key={i} className={`bar-row ${i === maxIdx ? 'top' : ''}`}>
-                    <div className="bar-meta">
-                      <span className="bar-label" style={{ color: S_COLORS[i] }}>設定{i + 1}</span>
-                      <span className="bar-pct" style={{ color: S_COLORS[i] }}>
-                        {pct === 0 ? 0 : pct < 0.1 ? pct.toFixed(2) : pct < 1 ? pct.toFixed(1) : Math.round(pct)}%
-                      </span>
-                    </div>
-                    <div className="bar-track">
-                      <div className="bar-fill" style={{ width: `${barWidth}%`, background: S_COLORS[i] }} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <SettingPie posteriors={posteriors} colors={S_COLORS} />
 
             <div className="verdict-box">
               <div className="verdict-text">
