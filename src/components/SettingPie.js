@@ -40,7 +40,7 @@ export default function SettingPie({ posteriors, colors }) {
               key={s.i}
               d={path(s, s.i === maxIdx ? R_TOP : R)}
               fill={colors[s.i]}
-              stroke="#ffffff"
+              className="pie-gap"
               strokeWidth="2"
               strokeLinejoin="round"
               opacity={hover === null || hover === s.i ? 1 : 0.45}
@@ -51,7 +51,7 @@ export default function SettingPie({ posteriors, colors }) {
             </path>
           ))}
           {/* 中央の穴に、最有力（ホバー中はその設定）を表示 */}
-          <circle cx={C} cy={C} r="50" fill="#ffffff" />
+          <circle className="pie-hole" cx={C} cy={C} r="50" />
           <text x={C} y={C - 10} textAnchor="middle" className="pie-center-label">設定{shown + 1}</text>
           <text x={C} y={C + 20} textAnchor="middle" className="pie-center-value">{fmt(posteriors[shown] * 100)}%</text>
         </svg>

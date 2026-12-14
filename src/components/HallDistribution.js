@@ -4,7 +4,7 @@ import { useRef, useCallback, useEffect, useState } from 'react';
 
 export const STEPS = 60;
 // 設定1〜6：青・水色・緑・黄色・オレンジ・赤
-export const S_COLORS = ['#1f5fd6', '#22a6e0', '#2e9e4f', '#e0b000', '#f07a1a', '#d81b2c'];
+export const S_COLORS = ['#2f74ff', '#22a6e0', '#2e9e4f', '#e0b000', '#f07a1a', '#d81b2c'];
 
 export const PRESETS = [
   { name: '設定均等', w: [10, 10, 10, 10, 10, 10] },

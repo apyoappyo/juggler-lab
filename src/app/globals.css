@@ -382,3 +382,99 @@ a.hero-banner, a.hero-banner:visited, a.hero-banner:hover { color: #fff; text-de
 .site-tab:hover { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; }
 .site-tab.active, .site-tab.active:visited { background: var(--white); color: var(--red-dark); border-bottom-color: var(--red); }
 @media (max-width: 480px) { .site-tab { font-size: 0.74rem; padding: 8px 2px; } }
+
+
+.pie-gap { stroke: #ffffff; }
+.pie-hole { fill: #ffffff; }
+
+/* =========================================================
+   暫定テーマ：明るめの星空ブルーの背景 × 黒ベースのパネル
+   （ここから下が上の配色を上書きする。元に戻すときはこのブロックを消す）
+   ========================================================= */
+:root {
+  --panel: #111318;        /* パネルの地 */
+  --panel-2: #1a1d24;      /* パネル内の一段明るい面 */
+  --panel-3: #0b0c10;      /* 入力欄などの一段暗い面 */
+  --border: #2c313b;
+  --border-light: #232730;
+  --text: #eceef3;
+  --text-secondary: #a6adbb;
+  --text-muted: #6f7787;
+  --red: #e0283a;
+  --red-dark: #a3101f;
+  --red-light: rgba(224, 40, 58, 0.18);
+  --red-text: #ff7381;     /* 黒地の上で読める赤 */
+  --link: #7cb4ff;
+  --link-visited: #b79cff;
+}
+
+body {
+  color: var(--text);
+  background-color: #2c6fd6;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 67% 9%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 82% 34%, rgba(255,255,255,0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 38% 47%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 23% 73%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 81%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 55% 64%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 92%, rgba(255,255,255,0.6) 50%, transparent 51%),
+    linear-gradient(180deg, #2a62c9 0%, #3a7fe0 55%, #5f9cec 100%);
+  background-size:
+    260px 260px, 310px 310px, 370px 370px, 210px 210px, 290px 290px, 340px 340px, 420px 420px, 230px 230px,
+    100% 100%;
+  background-attachment: fixed;
+}
+
+/* パネル類 */
+.main-box, .sidebar-box, .tool-card, .ad-box, .collapsible, .modal { background: var(--panel); border-color: var(--border); }
+.main-box { box-shadow: 0 6px 24px rgba(5, 20, 60, 0.35); }
+.main-box.featured { border-color: var(--red); box-shadow: 0 6px 28px rgba(5, 20, 60, 0.45); }
+.main-title { background: linear-gradient(to bottom, #1d2028, #15171d); color: var(--text); }
+.collapsible-head { background: var(--panel-2); color: var(--text); }
+.collapsible-badge { background: #2a2e37; color: var(--text-secondary); }
+.collapsible-badge.active { color: var(--red-text); }
+
+/* 入力 */
+.input-group input, .modal input {
+  background: var(--panel-3); color: var(--text); border-color: var(--border);
+}
+.input-group input::placeholder { color: #565d6b; opacity: 1; }
+.machine-dropdown { background-color: var(--panel-3); color: var(--text); border-color: var(--border); }
+.machine-dropdown option { background: var(--panel); color: var(--text); }
+.btn-add, .hall-save { background: transparent; }
+.hall-save { color: var(--red-text); border-color: var(--red); }
+.hall-save.done { background: rgba(46,158,79,0.15); color: #5fd383; border-color: #2e9e4f; }
+
+/* 設定配分 */
+.hall-preset { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+.hall-preset:disabled { background: transparent; color: var(--text-muted); }
+.hall-track { background: #2a2e37; }
+.hall-handle { background: #ffffff; border-color: #0b0c10; }
+.hall-tick { background: #4a5160; }
+.hall-tick.mid { background: #6f7787; }
+.hall-tick.major { background: #a6adbb; }
+.hall-mine { border-top-color: var(--border); }
+
+/* 判定結果 */
+.rate-card { background: var(--panel-2); border-color: var(--border); border-top-color: var(--red); }
+.rate-value { color: #ffffff; }
+.pie-legend-item.top { background: var(--red-light); }
+.pie-gap { stroke: var(--panel); }
+.pie-hole { fill: var(--panel); }
+.pie-center-value { fill: #ffffff; }
+.verdict-box { background: var(--panel-2); border-color: var(--border); border-left-color: var(--red); }
+.spec-table th { background: #22262e; border-color: var(--border); color: var(--text); }
+.spec-table td { border-color: var(--border); }
+.spec-table tbody tr:nth-child(odd) { background: #16191f; }
+.spec-table tbody tr.top { background: var(--red-light); }
+.tool-card h3 { color: var(--red-text); }
+.hamari-area, .bar-row { background: var(--panel-2); }
+
+/* タイトル枠とタブ */
+.site-tabs { background: #0b0c10; box-shadow: 0 6px 24px rgba(5, 20, 60, 0.35); }
+.site-tab, .site-tab:visited { color: rgba(255,255,255,0.75); }
+.site-tab.active, .site-tab.active:visited { background: var(--panel); color: #ffffff; border-bottom-color: var(--red); }
+.site-footer { background: rgba(8, 10, 16, 0.85); color: #a6adbb; }
+.site-footer a { color: #a6adbb; }
