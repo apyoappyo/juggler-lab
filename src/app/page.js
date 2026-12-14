@@ -3,14 +3,6 @@ import SettingAnalyzer from '@/components/SettingAnalyzer';
 export default function Home() {
   return (
     <>
-      {/* 仮のタイトルイラスト枠 */}
-      <div className="hero-banner">
-        <div className="hero-banner-inner">
-          <div className="hero-title">じゃぐらぼ</div>
-          <div className="hero-sub">ジャグラー徹底攻略 — 設定判別・期待値・立ち回り</div>
-        </div>
-      </div>
-
       {/* ホームのメイン：設定判別ツール */}
       <div className="main-box featured">
         <div className="main-title">設定判別ツール</div>
