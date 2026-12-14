@@ -478,3 +478,28 @@ body {
 .site-tab.active, .site-tab.active:visited { background: var(--panel); color: #ffffff; border-bottom-color: var(--red); }
 .site-footer { background: rgba(8, 10, 16, 0.85); color: #a6adbb; }
 .site-footer a { color: #a6adbb; }
+
+/* ---- ベースカラーを青に（暫定テーマの続き） ---- */
+:root {
+  --red: #2f80ff;          /* 変数名は red のままだが、アクセント色＝青 */
+  --red-dark: #1d5fd0;
+  --red-light: rgba(47, 128, 255, 0.18);
+  --red-text: #8cbcff;
+}
+/* タイトル枠：背景の空とつなげる */
+.hero-banner {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.hero-title { text-shadow: 0 2px 12px rgba(10, 30, 90, 0.45); }
+.hero-sub { text-shadow: 0 1px 6px rgba(10, 30, 90, 0.5); }
+.site-tabs { border-radius: 6px; }
+
+/* 赤が直接書かれていた所も青に */
+.input-group input:focus, .machine-dropdown:focus { box-shadow: 0 0 0 2px rgba(47, 128, 255, 0.3); }
+.main-box.featured { box-shadow: 0 6px 28px rgba(5, 20, 60, 0.45); }
+.hall-handle:focus-visible { outline-color: rgba(47, 128, 255, 0.6); }
+.machine-dropdown {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232f80ff' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+}
