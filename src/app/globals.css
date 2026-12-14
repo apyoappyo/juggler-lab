@@ -251,7 +251,7 @@ a:visited { color: var(--link-visited); }
 /* HERO (仮イラスト枠) */
 .hero-banner {
   margin-bottom: 14px;
-  aspect-ratio: 21 / 8;
+  aspect-ratio: 21 / 4;
   background:
     repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 12px, transparent 12px 24px),
     linear-gradient(135deg, #9a0a22 0%, #c8102e 55%, #e8611e 100%);
@@ -260,8 +260,8 @@ a:visited { color: var(--link-visited); }
   color: #fff; text-align: center;
   box-shadow: 0 2px 10px rgba(0,0,0,0.12);
 }
-.hero-title { font-size: clamp(2rem, 7vw, 3.6rem); font-weight: 900; letter-spacing: 0.08em; text-shadow: 0 3px 0 rgba(0,0,0,0.25); }
-.hero-sub { font-size: clamp(0.72rem, 2vw, 0.95rem); font-weight: 700; margin-top: 6px; opacity: 0.92; }
+.hero-title { font-size: clamp(1.4rem, 4.5vw, 2.2rem); font-weight: 900; letter-spacing: 0.08em; text-shadow: 0 3px 0 rgba(0,0,0,0.25); }
+.hero-sub { font-size: clamp(0.62rem, 1.6vw, 0.8rem); font-weight: 700; margin-top: 2px; opacity: 0.92; }
 
 /* ホームのメイン設定判別を強調 */
 .main-box.featured { border: 2px solid var(--red); box-shadow: 0 4px 16px rgba(200,16,46,0.12); }
@@ -270,7 +270,7 @@ a:visited { color: var(--link-visited); }
 .main-box.featured .btn-primary { padding: 14px; font-size: 1.05rem; }
 
 @media (max-width: 480px) {
-  .hero-banner { aspect-ratio: 16 / 9; }
+  .hero-banner { aspect-ratio: 32 / 9; }
 }
 
 /* 機種プルダウン */
