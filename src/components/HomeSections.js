@@ -1,14 +1,15 @@
 'use client';
 import { useState } from 'react';
 import AppIcon from './AppIcon';
+import SettingAnalyzer from './SettingAnalyzer';
 import { UPDATES, NEWS_CARDS, TOOLS, MACHINE_COLUMNS } from '@/data/home';
 
 const norm = (s) => s.toLowerCase().replace(/\s+/g, '');
 const slug = (i) => `machine-${i + 1}`;
 
 // 並び順はCSSのグリッドで切り替える
-//   スマホ：ニュース → カード → 広告 → 検索 → ツール → 機種コラム
-//   PC   ：[ツール｜検索＋ニュース] → カード → 広告 → 機種一覧 → 機種コラム
+//   スマホ：ニュース → カード → 広告 → 検索 → 設定判別 → ツール → 機種コラム
+//   PC   ：[設定判別｜検索＋ニュース] → ツール → カード → 広告 → 機種一覧 → 機種コラム
 export default function HomeSections() {
   const [q, setQ] = useState('');
   const [scope, setScope] = useState('all'); // 'all' | 'machine'
@@ -89,6 +90,16 @@ export default function HomeSections() {
           <button type="button" className={`search-btn ${scope === 'all' ? 'active' : ''}`} onClick={() => setScope('all')}>すべて</button>
         </div>
         {nothing && <div className="band-inner search-empty">「{q}」に一致するものは見つかりませんでした</div>}
+      </section>
+
+      {/* 設定判別（トップに常設） */}
+      <section className="hg-analyzer">
+        <div className="band-inner">
+          <div className="main-box featured">
+            <div className="main-title">設定判別ツール</div>
+            <SettingAnalyzer showSpecTable={false} />
+          </div>
+        </div>
       </section>
 
       {/* ツール一覧 */}

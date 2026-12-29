@@ -710,3 +710,37 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
   .tool-icons-item.disabled { opacity: 1; }
   .tool-icons-item.disabled > * { opacity: 0.5; }
 }
+
+/* トップに置いた設定判別 */
+.hg-analyzer { padding: 14px 0 6px; }
+.hg-analyzer .main-box { margin-bottom: 0; }
+@media (min-width: 960px) {
+  .home-grid {
+    grid-template-areas:
+      "analyzer search"
+      "analyzer updates"
+      "tools tools"
+      "cards cards"
+      "ad ad"
+      "index index"
+      "machines machines";
+  }
+  .hg-analyzer { grid-area: analyzer; padding: 0; }
+  .tool-icons { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  /* 右列（検索・お知らせ）は上に詰めて、余った高さは下の空き行に回す */
+  .home-grid {
+    grid-template-areas:
+      "analyzer search"
+      "analyzer updates"
+      "analyzer ."
+      "tools tools"
+      "cards cards"
+      "ad ad"
+      "index index"
+      "machines machines";
+    grid-template-rows: auto auto 1fr;
+  }
+  .hg-search { margin-bottom: -14px; }
+}
