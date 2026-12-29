@@ -7,6 +7,7 @@ export const metadata = {
 
 export default function SettingAnalyzerPage() {
   return (
+    <div className="layout">
     <div className="main-box">
       <div className="tool-header">
         <div className="breadcrumb"><a href="/">トップ</a> &gt; 設定判別</div>
@@ -14,6 +15,7 @@ export default function SettingAnalyzerPage() {
         <p>総ゲーム数・BB・RBからベイズ推定で設定を判別</p>
       </div>
       <SettingAnalyzer showSpecTable={true} />
+    </div>
     </div>
   );
 }
