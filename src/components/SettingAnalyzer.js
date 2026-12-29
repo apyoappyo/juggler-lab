@@ -178,7 +178,7 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
               <div className="verdict-tail">{maxProb >= 0.35 ? 'の可能性が高いです！' : 'の可能性が一番高いです'}</div>
               {(results.totalG < 2000 || maxProb < 0.35) && (
                 <div className="verdict-note">
-                  {results.totalG < 2000 ? '※ まだゲーム数が少ないので、参考程度に見てください' : '※ まだ他の設定との差が小さいので、もう少し回すとはっきりします'}
+                  {results.totalG < 2000 ? '※ ゲーム数が少ないため、設定推測の信頼度は低いです' : '※ まだ他の設定との差が小さいので、もう少し回すとはっきりします'}
                 </div>
               )}
               {distName !== '設定均等' && <div className="verdict-note">設定配分「{distName}」で計算しています</div>}
@@ -204,6 +204,11 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
           </div>
         );
       })()}
+      {/* 注意書き */}
+      <div className="analyzer-disclaimer">
+        <p>※このツールの解析結果は正確に設定を解析するものではなく、設定・利益を保証するものではありません。</p>
+        <p>※このツールを使用したことによる損失、損害、不利益、その他トラブル等について、当サイトでは一切の責任を負いません。</p>
+      </div>
     </>
   );
 }

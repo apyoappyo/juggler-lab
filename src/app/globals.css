@@ -810,3 +810,7 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
 .verdict-lead, .verdict-tail { font-size: 1rem; font-weight: 700; color: var(--text); }
 .verdict-setting { font-size: clamp(2.4rem, 11vw, 3.2rem); font-weight: 900; line-height: 1.15; margin: 2px 0; letter-spacing: 0.04em; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
 .verdict-simple .verdict-note { margin-top: 10px; }
+
+/* 設定判別の注意書き */
+.analyzer-disclaimer { padding: 12px 14px 14px; border-top: 1px solid var(--border-light); font-size: 0.7rem; line-height: 1.7; color: var(--text-muted); }
+.analyzer-disclaimer p + p { margin-top: 4px; }
