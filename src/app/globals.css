@@ -596,3 +596,117 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
   .tool-icons-name { font-size: 0.85rem; }
   .search-btn { padding: 0 12px; font-size: 0.85rem; }
 }
+
+/* =========================================================
+   トップ：スマホ/PCの切り替え
+   ========================================================= */
+.home-grid { display: flex; flex-direction: column; }
+.hg-updates { padding: 4px 0 0; }
+.hg-cards { padding: 14px 0 20px; }
+.pc-only { display: none !important; }
+.sec-head { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; font-weight: 900; color: #fff;
+  text-shadow: 0 1px 6px rgba(10,30,90,0.5); margin: 0 0 12px; }
+.sec-head::before { content: '#'; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 5px; background: var(--red); color: #fff; font-size: 0.75rem; text-shadow: none; }
+.sec-head::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(140,188,255,0.8), rgba(140,188,255,0.15)); }
+
+/* 左右の広告枠：普段は出さない */
+.side-ad { display: none; }
+
+@media (min-width: 960px) {
+  .pc-only { display: revert !important; }
+  .sp-only { display: none !important; }
+
+  /* 中央の列 */
+  .site-hero { max-width: 880px; padding: 8px 0 0; }
+  .layout { max-width: 880px; }
+  .home-grid {
+    display: grid; max-width: 880px; margin: 0 auto; padding: 16px 0 40px;
+    grid-template-columns: minmax(0, 1fr) 340px; column-gap: 20px; row-gap: 28px;
+    grid-template-areas:
+      "tools search"
+      "tools updates"
+      "cards cards"
+      "ad ad"
+      "index index"
+      "machines machines";
+    align-items: start;
+  }
+  .hg-updates { grid-area: updates; padding: 0; }
+  .hg-cards { grid-area: cards; padding: 0; }
+  .hg-ad { grid-area: ad; }
+  .hg-search { grid-area: search; }
+  .hg-tools { grid-area: tools; }
+  .hg-index { grid-area: index; }
+  .hg-machines { grid-area: machines; display: flex; flex-direction: column; gap: 32px; }
+  .home-grid .band-inner { max-width: none; padding: 0; }
+
+  /* お知らせ（右列） */
+  .hg-updates .sec-head { display: none !important; }
+  .news-box { border-radius: 8px; }
+  .news-updates { max-height: 420px; padding: 4px 14px; }
+  .news-updates-text { font-size: 0.85rem; }
+
+  /* 検索（右列の一番上） */
+  .home-search { background: transparent; border: none; padding: 0; }
+  .search-field input { padding: 7px 0; font-size: 0.9rem; }
+  .search-btn { padding: 0 12px; font-size: 0.85rem; }
+  .search-empty { padding: 10px 0 0; text-align: left; font-size: 0.85rem; }
+
+  /* ツール一覧（左列）：カードを2列 */
+  .home-tools { background: transparent; padding: 0; }
+  .tool-icons { gap: 12px; }
+  .tool-icons-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; min-height: 76px;
+    box-shadow: 0 4px 14px rgba(5,20,60,0.3); }
+  a.tool-icons-item:hover { background: var(--panel-2); border-color: var(--red); }
+  .tool-icons-item .app-icon { width: 46px !important; height: 46px !important; }
+  .tool-icons-name { font-size: 0.9rem; font-weight: 700; }
+
+  /* ニュースカード：3列（3枚目は「もっと見る」） */
+  .news-cards { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 0; }
+  .news-card { border-radius: 8px; }
+  .news-card-more { display: flex !important; align-items: center; justify-content: center; text-align: center;
+    font-weight: 900; font-size: 0.95rem; color: var(--text-secondary); min-height: 200px; }
+
+  /* 広告：横長のバナー */
+  .ad-band { background: transparent; border: none; padding: 0; }
+  .ad-band-label { background: rgba(8,12,24,0.6); }
+  .ad-slot { width: 728px; max-width: 100%; aspect-ratio: 728 / 90; border-radius: 4px; }
+
+  /* 機種一覧：4列カード */
+  .machine-index { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .machine-index-item { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 10px 12px; color: var(--text);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; font-weight: 700; line-height: 1.4;
+    box-shadow: 0 4px 14px rgba(5,20,60,0.3); }
+  .machine-index-item:visited { color: var(--text); }
+  .machine-index-item:hover { background: var(--panel-2); border-color: var(--red); text-decoration: none; }
+
+  /* 機種ごとのコラム：見出し＋線、4列カード */
+  .home-columns { background: transparent; border: none; padding: 0; scroll-margin-top: 20px; }
+  .columns-head { color: #fff; text-shadow: 0 1px 6px rgba(10,30,90,0.5); padding-bottom: 14px; font-size: 1.05rem; }
+  .columns-head::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, rgba(140,188,255,0.8), rgba(140,188,255,0.15)); }
+  .columns-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; border: none; }
+  .columns-list li { border: none; }
+  .columns-row { max-width: none; height: 100%; min-height: 62px; padding: 12px 14px; border-radius: 8px;
+    background: var(--panel); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(5,20,60,0.3); font-size: 0.85rem; }
+  .columns-row .columns-title { font-size: 0.85rem; }
+  .columns-row.disabled { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+  .columns-row.disabled .soon { margin-left: 0; }
+}
+
+/* 左右の広告枠：中央の列(880px)の外に160pxの枠が収まる幅のときだけ */
+@media (min-width: 1280px) {
+  .side-ad {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    position: fixed; top: 50%; transform: translateY(-50%); width: 160px; height: 600px; max-height: calc(100vh - 40px);
+    background: rgba(8,12,24,0.55); border: 1px dashed rgba(140,188,255,0.45); border-radius: 4px;
+    color: var(--text-secondary); font-size: 0.75rem; line-height: 1.8; z-index: 5;
+  }
+  .side-ad-left { left: calc(50% - 440px - 40px - 160px); }
+  .side-ad-right { right: calc(50% - 440px - 40px - 160px); }
+}
+@media (min-width: 960px) {
+  /* 準備中のツールは、カードの地は不透明のまま中身だけ薄くする */
+  .tool-icons-item.disabled { opacity: 1; }
+  .tool-icons-item.disabled > * { opacity: 0.5; }
+}

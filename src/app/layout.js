@@ -19,6 +19,9 @@ export default function RootLayout({ children }) {
           </a>
         </header>
         <main className="site-main">{children}</main>
+        {/* PCの左右の空きスペース用の広告枠（画面が広いときだけ表示） */}
+        <aside className="side-ad side-ad-left" aria-label="スポンサーリンク">広告枠<br />160×600</aside>
+        <aside className="side-ad side-ad-right" aria-label="スポンサーリンク">広告枠<br />160×600</aside>
         <footer className="site-footer">
           <div>© 2026 じゃぐらぼ | <a href="#">運営情報</a> | <a href="#">プライバシーポリシー</a> | <a href="#">お問い合わせ</a></div>
         </footer>
