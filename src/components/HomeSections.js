@@ -8,7 +8,7 @@ const norm = (s) => s.toLowerCase().replace(/\s+/g, '');
 const slug = (i) => `machine-${i + 1}`;
 
 // 並び順はCSSのグリッドで切り替える
-//   スマホ：ニュース → カード → 広告 → 検索 → 設定判別 → ツール → 機種コラム
+//   スマホ：検索 → 設定判別 → ツール → ニュース → カード → 広告 → 機種コラム
 //   PC   ：[設定判別｜検索＋ニュース] → ツール → カード → 広告 → 機種一覧 → 機種コラム
 export default function HomeSections() {
   const [q, setQ] = useState('');

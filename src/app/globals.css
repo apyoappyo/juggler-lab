@@ -744,3 +744,18 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
   }
   .hg-search { margin-bottom: -14px; }
 }
+
+/* スマホの並び：ヘッダー → 検索 → 設定判別 → ツール → ニュース → 広告 → コラム */
+@media (max-width: 959px) {
+  .hg-search { order: 1; }
+  .hg-analyzer { order: 2; padding: 12px 0 16px; }
+  .hg-tools { order: 3; }
+  .hg-updates { order: 4; padding-top: 20px; }
+  .hg-cards { order: 5; }
+  .hg-ad { order: 6; }
+  .hg-index { order: 7; }
+  .hg-machines { order: 8; }
+  .site-hero { padding-top: 0; }
+  .hero-banner { aspect-ratio: 40 / 9; }
+  .home-search { padding: 10px 0; }
+}
