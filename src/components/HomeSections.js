@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import AppIcon from './AppIcon';
 import SettingAnalyzer from './SettingAnalyzer';
-import { UPDATES, NEWS_CARDS, TOOLS, MACHINE_COLUMNS } from '@/data/home';
+import { UPDATES, NEWS_CARDS, TOOLS, COLUMNS, MACHINE_COLUMNS } from '@/data/home';
 
 const norm = (s) => s.toLowerCase().replace(/\s+/g, '');
 const slug = (i) => `machine-${i + 1}`;
@@ -23,7 +23,8 @@ export default function HomeSections() {
       return { ...m, id: slug(i), items: machineHit ? m.items : m.items.filter(it => hit(it.title)) };
     })
     .filter(m => m.items.length > 0);
-  const nothing = query && tools.length === 0 && machines.length === 0;
+  const columns = scope === 'machine' ? [] : COLUMNS.filter(c => hit(c.title, c.tag || '', c.keywords));
+  const nothing = query && tools.length === 0 && columns.length === 0 && machines.length === 0;
 
   return (
     <div className="home-grid">
@@ -129,6 +130,35 @@ export default function HomeSections() {
               })}
             </ul>
           </div>
+        </section>
+      )}
+
+      {/* コラム・豆知識（全機種共通） */}
+      {columns.length > 0 && (
+        <section className="hg-columns home-columns">
+          <div className="band-inner">
+            <h2 className="columns-head">
+              <AppIcon text="豆" color={['#22a6e0', '#15779f']} size={44} />
+              <span>コラム・豆知識</span>
+            </h2>
+          </div>
+          <ul className="columns-list">
+            {columns.map(c => (
+              <li key={c.title}>
+                {(() => {
+                  const body = (
+                    <span className="columns-title">
+                      {c.tag && <span className={`col-tag ${c.tag === '初心者向け' ? 'beginner' : ''}`}>{c.tag}</span>}
+                      {c.title}
+                    </span>
+                  );
+                  return c.href
+                    ? <a className="columns-row" href={c.href}>{body}<span className="chev" aria-hidden="true" /></a>
+                    : <div className="columns-row disabled">{body}<span className="soon">準備中</span></div>;
+                })()}
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

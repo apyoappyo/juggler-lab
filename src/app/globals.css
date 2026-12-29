@@ -761,3 +761,29 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
 }
 @media (min-width: 960px) { .tool-icons { grid-template-columns: repeat(4, 1fr); } }
 .tool-icons-sub { display: block; font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; font-weight: 400; }
+
+/* 全機種共通のコラム */
+.col-tag { display: inline-block; margin-right: 8px; font-size: 0.66rem; font-weight: 900; color: #fff; background: #4b5563; padding: 2px 7px; border-radius: 3px; vertical-align: 2px; white-space: nowrap; }
+.col-tag.beginner { background: #22b573; }
+@media (max-width: 959px) {
+  .hg-columns { order: 7; }
+}
+@media (min-width: 960px) {
+  .home-grid {
+    grid-template-areas:
+      "analyzer search"
+      "analyzer updates"
+      "analyzer ."
+      "tools tools"
+      "cards cards"
+      "ad ad"
+      "columns columns"
+      "index index"
+      "machines machines";
+  }
+  .hg-columns { grid-area: columns; }
+  .hg-columns .columns-list { grid-template-columns: repeat(3, 1fr); }
+  .hg-columns .columns-row.disabled { align-items: flex-start; }
+  .hg-columns .col-tag { display: table; margin: 0 0 4px; }
+}
+@media (min-width: 960px) { .tool-icons-item { height: 100%; } }
