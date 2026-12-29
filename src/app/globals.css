@@ -789,26 +789,24 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
 @media (min-width: 960px) { .tool-icons-item { height: 100%; } }
 
 /* =========================================================
-   PC：真ん中の列だけ薄い黒の帯を敷く（左右はギザギザ）
+   PC：真ん中の列だけ薄い黒の帯を敷く
    ========================================================= */
 @media (min-width: 960px) {
   body::before {
     content: ''; position: fixed; top: 0; bottom: 0; left: 50%; z-index: -1; pointer-events: none;
-    width: 984px; transform: translateX(-50%);
+    width: 960px; transform: translateX(-50%);
     background: rgba(6, 10, 22, 0.55);
-    -webkit-mask:
-      linear-gradient(#000 0 0) center / calc(100% - 24px) 100% no-repeat,
-      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left top / 12px 24px repeat-y,
-      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right top / 12px 24px repeat-y;
-            mask:
-      linear-gradient(#000 0 0) center / calc(100% - 24px) 100% no-repeat,
-      conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left top / 12px 24px repeat-y,
-      conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right top / 12px 24px repeat-y;
   }
 }
 /* 帯が広がった分、左右の広告枠は帯の外に出せる幅のときだけ */
-@media (min-width: 1280px) and (max-width: 1379px) { .side-ad { display: none; } }
-@media (min-width: 1380px) {
-  .side-ad-left { left: calc(50% - 492px - 20px - 160px); }
-  .side-ad-right { right: calc(50% - 492px - 20px - 160px); }
+@media (min-width: 1280px) and (max-width: 1359px) { .side-ad { display: none; } }
+@media (min-width: 1360px) {
+  .side-ad-left { left: calc(50% - 480px - 20px - 160px); }
+  .side-ad-right { right: calc(50% - 480px - 20px - 160px); }
 }
+
+/* 判定のひとこと */
+.verdict-simple { text-align: center; padding: 18px 12px 16px; border-left: none; border-top: 3px solid var(--red); }
+.verdict-lead, .verdict-tail { font-size: 1rem; font-weight: 700; color: var(--text); }
+.verdict-setting { font-size: clamp(2.4rem, 11vw, 3.2rem); font-weight: 900; line-height: 1.15; margin: 2px 0; letter-spacing: 0.04em; text-shadow: 0 2px 12px rgba(0,0,0,0.35); }
+.verdict-simple .verdict-note { margin-top: 10px; }

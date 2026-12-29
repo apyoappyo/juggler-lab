@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { loadMachines } from '@/lib/loadMachines';
 import HallDistribution, { DEFAULT_WEIGHTS, STEPS, S_COLORS, presetName } from './HallDistribution';
 import Collapsible from './Collapsible';
@@ -79,6 +79,14 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
   const distName = presetName(weights, customPresets);
 
   const numProps = { type: 'number', inputMode: 'numeric', pattern: '[0-9]*', min: '0' };
+  // Enterで次の入力欄へ。最後（総ゲーム数）でEnterを押したら判定する
+  const bbRef = useRef(null), rbRef = useRef(null), gRef = useRef(null);
+  const enterTo = (next) => (e) => {
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    if (next) { next.current?.focus(); next.current?.select(); }
+    else { e.currentTarget.blur(); runAnalysis(); }
+  };
   const fmtRate = (p) => `1/${(1 / p).toFixed(1)}`;
 
   if (loadError) {
@@ -109,15 +117,15 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
         <div className="input-row">
           <div className="input-group">
             <label>BB回数</label>
-            <input {...numProps} placeholder="10" value={bigCount} onChange={e => setBigCount(e.target.value)} />
+            <input {...numProps} ref={bbRef} enterKeyHint="next" onKeyDown={enterTo(rbRef)} placeholder="10" value={bigCount} onChange={e => setBigCount(e.target.value)} />
           </div>
           <div className="input-group">
             <label>RB回数</label>
-            <input {...numProps} placeholder="8" value={regCount} onChange={e => setRegCount(e.target.value)} />
+            <input {...numProps} ref={rbRef} enterKeyHint="next" onKeyDown={enterTo(gRef)} placeholder="8" value={regCount} onChange={e => setRegCount(e.target.value)} />
           </div>
           <div className="input-group input-total">
             <label>総ゲーム数</label>
-            <input {...numProps} placeholder="3000" value={totalG} onChange={e => setTotalG(e.target.value)} />
+            <input {...numProps} ref={gRef} enterKeyHint="go" onKeyDown={enterTo(null)} placeholder="3000" value={totalG} onChange={e => setTotalG(e.target.value)} />
           </div>
         </div>
       </div>
@@ -139,8 +147,6 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
         const { posteriors } = results;
         const maxProb = Math.max(...posteriors);
         const maxIdx = posteriors.indexOf(maxProb);
-        const highProb = posteriors[3] + posteriors[4] + posteriors[5];
-        const lowProb = posteriors[0] + posteriors[1] + posteriors[2];
         return (
           <div className="result-section" style={{ borderTop: '1px solid var(--border-light)' }}>
             <div className="result-header">
@@ -165,22 +171,17 @@ export default function SettingAnalyzer({ showSpecTable = true }) {
 
             <SettingPie posteriors={posteriors} colors={S_COLORS} />
 
-            <div className="verdict-box">
-              <div className="verdict-text">
-                {highProb > 0.65 ? (
-                  <>高設定（4〜6）合算 <strong style={{ color: 'var(--red)' }}>{Math.round(highProb * 100)}%</strong> — 設定{maxIdx + 1}が最有力</>
-                ) : lowProb > 0.65 ? (
-                  <>低設定（1〜3）合算 <strong>{Math.round(lowProb * 100)}%</strong> — 設定{maxIdx + 1}が最有力</>
-                ) : (
-                  <>最有力は設定{maxIdx + 1}（{Math.round(maxProb * 100)}%）— データ不足で断定不可</>
-                )}
-              </div>
-              <div className="verdict-note">
-                {results.totalG < 2000 && '※ 2000G未満のため信頼性は低め'}
-                {results.totalG >= 2000 && results.totalG < 5000 && '傾向は見えるが確定的ではありません'}
-                {results.totalG >= 5000 && '十分なサンプル数'}
-                {distName !== '設定均等' && ` ／ 設定配分「${distName}」を反映`}
-              </div>
+            {/* 判定のひとこと */}
+            <div className="verdict-box verdict-simple">
+              <div className="verdict-lead">あなたの台は</div>
+              <div className="verdict-setting" style={{ color: S_COLORS[maxIdx] }}>設定{maxIdx + 1}</div>
+              <div className="verdict-tail">{maxProb >= 0.35 ? 'の可能性が高いです！' : 'の可能性が一番高いです'}</div>
+              {(results.totalG < 2000 || maxProb < 0.35) && (
+                <div className="verdict-note">
+                  {results.totalG < 2000 ? '※ まだゲーム数が少ないので、参考程度に見てください' : '※ まだ他の設定との差が小さいので、もう少し回すとはっきりします'}
+                </div>
+              )}
+              {distName !== '設定均等' && <div className="verdict-note">設定配分「{distName}」で計算しています</div>}
             </div>
 
             {showSpecTable && (
