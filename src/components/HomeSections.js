@@ -16,7 +16,7 @@ export default function HomeSections() {
   const query = norm(q);
   const hit = (...texts) => !query || texts.some(t => norm(t).includes(query));
 
-  const tools = scope === 'machine' ? [] : TOOLS.filter(t => hit(t.name, t.keywords));
+  const tools = scope === 'machine' ? [] : TOOLS.filter(t => hit(t.name, t.sub || '', t.keywords));
   const machines = MACHINE_COLUMNS
     .map((m, i) => {
       const machineHit = hit(m.name, m.keywords);
@@ -115,6 +115,7 @@ export default function HomeSections() {
                     <span className="tool-icons-name">
                       {t.name}
                       {!t.href && <span className="soon">準備中</span>}
+                      {t.sub && <span className="tool-icons-sub">{t.sub}</span>}
                     </span>
                   </>
                 );

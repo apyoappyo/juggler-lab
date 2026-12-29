@@ -759,3 +759,5 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
   .hero-banner { aspect-ratio: 40 / 9; }
   .home-search { padding: 10px 0; }
 }
+@media (min-width: 960px) { .tool-icons { grid-template-columns: repeat(4, 1fr); } }
+.tool-icons-sub { display: block; font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; font-weight: 400; }

@@ -14,14 +14,12 @@ export const NEWS_CARDS = [
   { title: 'ホールの設定配分って何？ 判別結果はどう変わる？', date: '準備中', tag: 'コラム', href: null },
 ];
 
-// ツール一覧（アイコン付きの2列グリッド）
+// ツール一覧（アイコン付きのグリッド）。作ったら href にページのURLを入れる
 export const TOOLS = [
-  { name: '設定判別', icon: '判', color: ['#2f80ff', '#1d5fd0'], href: '/tools/setting-analyzer', keywords: '設定 判別 推測 ベイズ BB RB' },
-  { name: 'ハマり確率チェッカー', icon: 'ハ', color: ['#8e5cff', '#5b34c9'], href: null, keywords: 'ハマり 確率' },
-  { name: '期待値計算', icon: '¥', color: ['#22b573', '#13814f'], href: null, keywords: '期待値 収支 機械割' },
-  { name: '収支管理', icon: '収', color: ['#ff9a2e', '#d66b00'], href: null, keywords: '収支 管理 記録' },
-  { name: '確率シミュレーター', icon: 'Sim', color: ['#ff5a78', '#c92a4a'], href: null, keywords: 'シミュレーター シミュレーション 確率' },
-  { name: '機種スペック一覧', icon: '表', color: ['#22a6e0', '#15779f'], href: null, keywords: 'スペック 確率 一覧 機種' },
+  { name: '設定判別', sub: 'BB・RBから設定を推測', icon: '判', color: ['#2f80ff', '#1d5fd0'], href: '/tools/setting-analyzer', keywords: '設定 判別 推測 ベイズ BB RB' },
+  { name: 'ブドウシミュレーター', sub: '差枚逆算', icon: '葡', color: ['#8e5cff', '#5b34c9'], href: null, keywords: 'ブドウ ぶどう 葡萄 差枚 逆算 シミュレーター' },
+  { name: 'ゲームシミュレーター', sub: '実戦を再現', icon: 'Sim', color: ['#ff5a78', '#c92a4a'], href: null, keywords: 'ゲーム シミュレーター シミュレーション 実戦' },
+  { name: 'ハマりレア度計算', sub: 'ハマりの珍しさを計算', icon: 'ハ', color: ['#ff9a2e', '#d66b00'], href: null, keywords: 'ハマり レア 確率 珍しさ' },
 ];
 
 // 機種ごとのコラム・豆知識（暫定の見出し。中身ができたら href を入れる）
