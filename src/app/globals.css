@@ -269,7 +269,7 @@ a:visited { color: var(--link-visited); }
   font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text);
   cursor: pointer; text-align: left;
 }
-.collapsible.open .collapsible-head { border-bottom: 1px solid var(--border-light); border-radius: 3px 3px 0 0; }
+.collapsible.open > .collapsible-head { border-bottom: 1px solid var(--border-light); border-radius: 3px 3px 0 0; }
 .collapsible-title { flex: 1; }
 .collapsible-badge {
   font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 10px;
@@ -280,7 +280,7 @@ a:visited { color: var(--link-visited); }
   width: 8px; height: 8px; border-right: 2px solid var(--red); border-bottom: 2px solid var(--red);
   transform: rotate(45deg); transition: transform 0.15s; margin: 0 4px 3px;
 }
-.collapsible.open .collapsible-chevron { transform: rotate(-135deg); margin-bottom: -3px; }
+.collapsible.open > .collapsible-head .collapsible-chevron { transform: rotate(-135deg); margin-bottom: -3px; }
 .collapsible-body { padding: 14px 12px 12px; }
 
 /* ホールの設定配分 */
@@ -814,3 +814,12 @@ a.columns-row:hover { background: var(--panel-2); text-decoration: none; }
 /* 設定判別の注意書き */
 .analyzer-disclaimer { padding: 12px 14px 14px; border-top: 1px solid var(--border-light); font-size: 0.7rem; line-height: 1.7; color: var(--text-muted); }
 .analyzer-disclaimer p + p { margin-top: 4px; }
+
+/* 任意入力：外側の開閉の中に①②③ */
+.opt-outer > .collapsible-body { padding: 10px; }
+.opt-inner { display: flex; flex-direction: column; gap: 8px; }
+.opt-inner .collapsible { background: var(--panel-3); }
+.opt-inner .collapsible + .collapsible { margin-top: 0; }
+.opt-inner .collapsible-head { font-size: 0.82rem; padding: 9px 10px; }
+.opt-input { max-width: 240px; }
+.opt-hint { margin-top: 8px; font-size: 0.72rem; line-height: 1.6; color: var(--text-secondary); }
